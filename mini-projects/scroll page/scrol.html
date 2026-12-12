@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title> Responsive Parallax Drag -slider With Transparent Letters | Nothing4us </title>
+<link href="style11.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/></head>
+<body>
+<!-- partial:index.partial.html -->
+<div class="cont">
+<div class="slider"></div>
+<ul class="nav"></ul></div>
+<div class="side-nav side-nav--right" data-target="right"></div>
+<div class="side-nav side-nav--left" data-target="left"></div>
+
+<!-- partial -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+<script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.reportValidity())alert('Demo complete — no data sent.')}));const slider=document.querySelector('.slider'),nav=document.querySelector('.nav');let current=0,start=0;['City','Explore','Travel','Discover','Dream'].forEach((v,i)=>{slider.insertAdjacentHTML('beforeend',`<div class="slide slide--${i+1}"><div class="slide__darkbg slide--${i+1}__darkbg"></div><div class="slide__text-wrapper"><div class="slide__letter slide--${i+1}__letter">${v[0]}</div><div class="slide__text">${v}</div></div></div>`);const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);nav.append(b)});function go(i){current=(i+5)%5;slider.classList.add('animation');slider.style.transform=`translateX(-${current*100}%)`;}document.querySelector('.side-nav--right').onclick=()=>go(current+1);document.querySelector('.side-nav--left').onclick=()=>go(current-1);slider.onpointerdown=e=>{start=e.clientX;slider.setPointerCapture(e.pointerId)};slider.onpointerup=e=>{if(Math.abs(e.clientX-start)>30)go(current+(e.clientX<start?1:-1))};slider.style.touchAction='pan-y';</script></body>
+</html>

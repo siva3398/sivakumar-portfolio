@@ -1,0 +1,39 @@
+ <!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Sign In / Sign Up | Nothing4us</title>
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet"/><link href="style3.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/></head>
+<body>
+<!-- partial:index.partial.html -->
+<div class="login-container">
+<form action="" class="form-login">
+<ul class="login-nav">
+<li class="login-nav__item active">
+<a href="#">Sign In</a>
+</li>
+<li class="login-nav__item">
+<a href="#">Sign Up</a>
+</li>
+</ul>
+<label class="login__label" for="login-input-user">
+			Username
+		</label>
+<input class="login__input" id="login-input-user" type="text"/>
+<label class="login__label" for="login-input-password">
+			Password
+		</label>
+<input class="login__input" id="login-input-password" type="password"/>
+<label class="login__label--checkbox" for="login-sign-up">
+<input class="login__input--checkbox" id="login-sign-up" type="checkbox"/>
+			Keep me Signed in
+		</label>
+<button class="login__submit">Login</button>
+</form>
+<a class="login__forgot" href="#">Forgot Password?</a>
+</div>
+<!-- partial -->
+<script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.reportValidity())alert('Demo complete — no data sent.')}));document.querySelectorAll('.login-nav__item').forEach((t,i)=>t.onclick=e=>{e.preventDefault();document.querySelectorAll('.login-nav__item').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.querySelector('.login__submit').textContent=i?'Sign Up':'Login';});document.querySelector('.login__forgot').onclick=e=>{e.preventDefault();alert('Password reset UI demo');};document.querySelectorAll('input[type=text],input[type=password]').forEach(x=>x.required=true);</script></body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title> Login Form with light button  </title>
+<link href="style6.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/></head>
+<body>
+<!-- partial:index.partial.html -->
+<div class="login-box">
+<h2>Login</h2>
+<form>
+<div class="user-box">
+<input name="" required="" type="text"/>
+<label>Username</label>
+</div>
+<div class="user-box">
+<input name="" required="" type="password"/>
+<label>Password</label>
+</div>
+<a href="#">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+      Submit
+    </a>
+</form>
+</div>
+<!-- partial -->
+<script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.reportValidity())alert('Demo complete — no data sent.')}));document.querySelector('form a').onclick=e=>{e.preventDefault();if(document.querySelector('form').reportValidity())alert('Demo login complete');};</script></body>
+</html>

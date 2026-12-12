@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siva Developer</title>
+
+<link rel="icon" type="image/png" href="image/sp logo.jpg">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* PERSONAL BRAND INTRO */
+#spIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: grid;
+    place-items: center;
+    background: #050711;
+    color: white;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    transition: opacity 1s, visibility 1s;
+}
+#spIntro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.sp-light {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .35;
+    animation: spGlow 5s infinite alternate;
+}
+.sp-blue {
+    background: #0066ff;
+    top: -200px;
+    left: -200px;
+}
+.sp-purple {
+    background: #863bff;
+    bottom: -200px;
+    right: -200px;
+}
+@keyframes spGlow {
+    to { transform: translate(100px, 80px) scale(1.4); }
+}
+.sp-brand {
+    position: relative;
+    text-align: center;
+    width: 95%;
+    z-index: 2;
+}
+.sp-logo {
+    font-size: clamp(75px, 12vw, 130px);
+    font-weight: 200;
+    letter-spacing: -12px;
+    padding-right: 12px;
+    color: #c0d8ff;
+    text-shadow: 0 0 40px #728bff;
+    animation: spReveal 1.5s both;
+}
+.sp-welcome {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #a0b4d8;
+    animation: spReveal 1s .5s both;
+}
+.sp-name {
+    font-size: clamp(28px, 6vw, 75px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 4px;
+    margin: 20px 0;
+    background: linear-gradient(120deg,
+        #fff, #93baff, #d7b5ff, #fff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: spReveal 1.8s .8s both;
+}
+.sp-line {
+    height: 1px;
+    width: min(450px, 80%);
+    margin: 25px auto;
+    background: linear-gradient(90deg,
+        transparent, #9dbdff, transparent);
+    animation: spLine 1.5s 1.5s both;
+}
+.sp-role {
+    font-size: clamp(11px, 2vw, 17px);
+    letter-spacing: 3px;
+    color: #c6d7ef;
+    animation: spReveal 1s 2s both;
+}
+.sp-degree {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #91a6c8;
+    margin-top: 15px;
+    animation: spReveal 1s 2.5s both;
+}
+@keyframes spReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.9);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+@keyframes spLine {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+/* Floating Particles */
+.sp-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #a6c8ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #72aaff;
+    animation: spFloat linear infinite;
+    pointer-events: none;
+}
+@keyframes spFloat {
+    from { transform: translateY(0); opacity: 0; }
+    30% { opacity: .8; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+/* Intro Controls */
+.sp-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+.sp-button {
+    padding: 10px 16px;
+    background: #ffffff10;
+    border: 1px solid #93baff55;
+    border-radius: 30px;
+    color: #d7e6ff;
+    cursor: pointer;
+    font-size: 12px;
+}
+.sp-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,
+        #528bff, #ac7bff, #72e6ff);
+    transform-origin: left;
+    animation: spLine 10s linear both;
+}
+#spReplay {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 999;
+    display: none;
+}
+/* Header Resume Buttons */
+nav .resume-link {
+    color: #72e6ff;
+    border: 1px solid #72e6ff55;
+    padding: 7px 12px;
+    border-radius: 8px;
+}
+@media(max-width:600px) {
+    .sp-name { letter-spacing: 2px; }
+    .sp-role { letter-spacing: 1px; }
+    .sp-welcome { letter-spacing: 3px; }
+}
+@media(prefers-reduced-motion: reduce) {
+    #spIntro, #spIntro * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 00. CINEMATIC GALAXY BACKGROUND -->
+<canvas id="galaxyCanvas" aria-hidden="true"></canvas>
+
+<!-- PERSONAL BRAND OPENING -->
+
+<div id="spIntro">
+
+    <div class="sp-light sp-blue"></div>
+    <div class="sp-light sp-purple"></div>
+    <div id="spParticles"></div>
+
+    <div class="sp-brand">
+        <button type="button" id="spMirror" aria-label="Break photo to reveal SP">
+            <span class="sp-reveal">SP</span>
+            <span class="sp-glass" aria-hidden="true"></span>
+        </button>
+        <p class="sp-welcome">
+            WELCOME TO MY WORLD
+        </p>
+
+        <h1 class="sp-name">
+            SIVAKUMAR<br>PALANIVEL
+        </h1>
+
+        <div class="sp-line"></div>
+
+        <div class="sp-role">
+            FLUTTER & FRONT-END DEVELOPER
+        </div>
+
+        <div class="sp-degree">
+            MCA GRADUATE
+        </div>
+    </div>
+
+    <div class="sp-controls">
+        <button class="sp-button" id="spSound"
+                aria-pressed="false">
+            🔇 Sound OFF
+        </button>
+
+        <button class="sp-button" id="spSkip">
+            Skip Intro →
+        </button>
+    </div>
+
+    <audio id="spMusic" src="image/welcome-to-my-world.mp3" preload="none"></audio>
+    <div class="sp-progress"></div>
+
+</div>
+
+<button class="sp-button" id="spReplay">
+    ↻ Replay Intro
+</button>
+
+<!-- ORIGINAL PORTFOLIO WEBSITE -->
+
+<header>
+    <a class="logo" href="#home">SIVA<span>.</span></a>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#lab">Mini Projects</a>
+        <a href="#contact">Contact</a>
+
+        <a class="resume-link" href="#"
+           onclick="document.getElementById('resumePopup').showModal(); return false;">
+            View Resume ↗
+        </a>
+    </nav>
+
+    <button aria-label="Search portfolio" id="searchOpen">
+        ⌕ Search
+    </button>
+</header>
+
+<!-- Resume Popup -->
+
+<dialog id="resumePopup"
+    style="width: 700px; max-width:90vw; height:70vh;
+           padding:12px; margin:auto; background:#101827;
+           color:white; border:1px solid #72e6ff;
+           border-radius:12px; overflow:hidden;">
+
+    <div style="display:flex; justify-content:space-between;
+                align-items:center; height:40px;">
+
+        <strong>My Resume</strong>
+
+        <button type="button" aria-label="Close resume"
+            onclick="document.getElementById('resumePopup').close()">
+            ✕
+        </button>
+
+    </div>
+
+    <iframe src="resume.pdf#toolbar=0&navpanes=0&view=FitH"
+            title="My Resume"
+            style="width:100%; height:calc(100% - 40px);
+                   border:none; border-radius:8px;">
+    </iframe>
+
+</dialog>
+
+<style>
+    #resumePopup::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(5px);
+    }
+</style>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div>
+        <p class="eyebrow">Welcome to My Space 👋</p>
+
+        <h1>
+            I'm Sivakumar<br>
+            <span>Palanivel.</span>
+        </h1>
+
+        <h2 id="role">Flutter & Front-End Developer</h2>
+
+        <p>
+            I build responsive websites and engaging mobile
+            applications with a focus on clean design and
+            user experience.
+        </p>
+
+        <div class="actions">
+            <a class="btn" href="#projects">
+                Explore projects ↗
+            </a>
+            <a class="btn secondary" href="#resume">
+                My resume
+            </a>
+        </div>
+    </div>
+
+    <div class="portrait tilt">
+        <div class="orbit"></div>
+
+        <div class="photo">
+            <span>SP</span>
+            <img src="siva.jpeg"
+                 alt="Sivakumar Palanivel"
+                 onerror="this.style.display='none'">
+        </div>
+
+        <span class="float f1">&lt;/&gt;</span>
+        <span class="float f2">Flutter</span>
+        <span class="float f3">JavaScript</span>
+        <span class="float f4">Html</span>
+        <span class="float f5">CSS</span>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <p class="eyebrow">01 / INTRODUCTION</p>
+    <h2>About me</h2>
+
+    <div class="card">
+        <p>
+            I'm Sivakumar Palanivel, an MCA graduate from
+            Srinivasan College of Arts & Science, affiliated
+            with Bharathidasan University. I'm passionate
+            about Flutter mobile development and responsive
+            web development.
+        </p>
+
+        <p>
+            Based in Tamil Nadu, India. Interested in software
+            development opportunities and building useful
+            digital experiences.
+        </p>
+
+       <p>
+    Worked as a Software Developer at Nomadia India Private Ltd
+    (Dec 2023 – Jul 2024), contributing to application development,
+    implementing new features, enhancing existing functionalities,
+    and delivering high-quality solutions with dedication and
+    a strong focus on user experience.
+</p>
+
+        <p>Languages: Tamil and English.</p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <p class="eyebrow">02 / TOOLKIT</p>
+    <h2>My skills</h2>
+
+    <div class="grid skills">
+
+        <article class="card tilt">
+            ◈ <h3>Flutter</h3>
+            Mobile UI development
+        </article>
+
+        <article class="card tilt">
+            ◇ <h3>Dart</h3>
+            Application programming
+        </article>
+
+        <article class="card tilt">
+            &lt;/&gt; <h3>HTML5</h3>
+            Semantic structure
+        </article>
+
+        <article class="card tilt">
+            ✦ <h3>CSS3</h3>
+            Responsive design
+        </article>
+
+        <article class="card tilt">
+            JS <h3>JavaScript</h3>
+            Interactive experiences
+        </article>
+
+    </div>
+</section>
+
+<section id="projects">
+
+    <p class="eyebrow">03 / SELECTED WORK</p>
+    <h2>My projects</h2>
+
+    <div class="project-carousel">
+
+        <!-- PROJECT 1 -->
+
+        <article class="card project-slide active">
+
+            <div class="project-gallery">
+                <img src="image/restaurant1.jpg" class="active" alt="Restaurant Home">
+                <img src="image/restaurant2.jpg" alt="Restaurant Menu">
+                <img src="image/restaurant3.jpg" alt="Restaurant Offers">
+                <img src="image/restaurant4.jpg" alt="Restaurant Booking">
+                <img src="image/restaurant5.jpg" alt="Restaurant Gallery">
+                <img src="image/restaurant6.jpg" alt="Restaurant Mobile View">
+            </div>
+
+            <div class="project-details">
+
+                <span class="project-number">PROJECT 01 / 03</span>
+
+                <h3>🍽️ Restaurant Web App</h3>
+
+                <p>
+                    Designed and developed a modern, responsive restaurant
+                    website with an interactive user interface, animated
+                    promotional marquee, Swiper.js image carousels,
+                    mobile-friendly navigation, and a user-friendly
+                    table booking interface. Focused on smooth animations,
+                    responsive layouts, and delivering an engaging
+                    browsing experience across desktop and mobile devices.
+                </p>
+
+                <small>
+                    HTML5 · CSS3 · JavaScript · Swiper.js · Responsive Design
+                </small>
+
+            </div>
+
+        </article>
+
+        <!-- PROJECT 2 -->
+
+        <article class="card project-slide">
+
+            <div class="project-gallery">
+                <img src="image/academy1.jpg" class="active" alt="Academy Home">
+                <img src="image/academy2.jpg" alt="Academy Courses">
+                <img src="image/academy3.jpg" alt="Course Curriculum">
+                <img src="image/academy4.jpg" alt="Fee Estimator">
+                <img src="image/academy5.jpg" alt="Academy Information">
+                <img src="image/academy6.jpg" alt="Academy Mobile View">
+            </div>
+
+            <div class="project-details">
+
+                <span class="project-number">PROJECT 02 / 03</span>
+
+                <h3>💻 Cloud-Scale IT Academy</h3>
+
+                <p>
+                    Designed and developed a responsive educational website
+                    for an IT training academy, featuring an interactive
+                    16-week course curriculum explorer, dynamic fee estimator,
+                    course information sections, and interactive modal dialogs.
+                    Implemented modern UI components, smooth animations,
+                    and responsive layouts to provide a seamless learning
+                    and course exploration experience across multiple devices.
+                </p>
+
+                <small>
+                    HTML5 · CSS3 · JavaScript · UI/UX · Responsive Design
+                </small>
+
+            </div>
+
+        </article>
+
+        <!-- PROJECT 3 -->
+
+        <article class="card project-slide">
+
+            <div class="project-gallery">
+                <img src="image/aarya1.jpg" class="active" alt="Aarya Home">
+                <img src="image/aarya2.jpg" alt="Masala Products">
+                <img src="image/aarya3.jpg" alt="Cosmetic Products">
+                <img src="image/aarya4.jpg" alt="Product Wishlist">
+                <img src="image/aarya5.jpg" alt="Shopping Cart">
+                <img src="image/aarya6.jpg" alt="Checkout Interface">
+            </div>
+
+            <div class="project-details">
+
+                <span class="project-number">PROJECT 03 / 03</span>
+
+                <h3>🛍️ Aarya – E-Commerce Website</h3>
+
+                <p>
+                    Designed and developed a responsive e-commerce website
+                    for natural masala and cosmetic products, featuring
+                    interactive product catalogs, category switching,
+                    search filters, wishlist, shopping cart, and a
+                    checkout interface with modern UI animations.
+                </p>
+
+                <small>
+                    HTML5 · CSS3 · JavaScript · Responsive Design
+                </small>
+
+            </div>
+
+        </article>
+
+        <!-- IMAGE CONTROLS -->
+
+        <div class="project-controls">
+
+            <button type="button" id="prevImage">
+                ❮ Previous
+            </button>
+
+            <span id="imageCount">01 / 06</span>
+
+            <button type="button" id="nextImage">
+                Next ❯
+            </button>
+
+        </div>
+
+        <!-- IMAGE PROGRESS -->
+
+        <div class="project-progress">
+            <div id="projectProgress"></div>
+        </div>
+
+        <!-- PROJECT SELECTION -->
+
+        <div class="project-tabs">
+
+            <button type="button" class="active" data-project="0">
+                Restaurant
+            </button>
+
+            <button type="button" data-project="1">
+                IT Academy
+            </button>
+
+            <button type="button" data-project="2">
+                Aarya
+            </button>
+
+        </div>
+
+        <button type="button" id="projectPause">
+            ⏸ Pause
+        </button>
+
+    </div>
+
+</section>
+
+<!-- INTERACTIVE LAB -->
+
+<section id="lab">
+
+    <p class="eyebrow">04 / INTERACTIVE LAB</p>
+    <h2>Explore my mini projects</h2>
+
+    <p>
+        Try the interfaces directly. Authentication demos do not
+        connect to a backend; use sample details only.
+    </p>
+
+    <!-- CATEGORY FILTERS -->
+
+    <div class="lab-filters" aria-label="Filter projects">
+
+        <button type="button" data-filter="All" aria-pressed="true">
+            All
+        </button>
+
+        <button type="button" data-filter="Forms" aria-pressed="false">
+            Forms
+        </button>
+
+        <button type="button" data-filter="Effects" aria-pressed="false">
+            Effects
+        </button>
+
+        <button type="button" data-filter="Showcases" aria-pressed="false">
+            Showcases
+        </button>
+
+        <button type="button" data-filter="Error pages" aria-pressed="false">
+            Error pages
+        </button>
+
+    </div>
+
+    <!-- MINI PROJECTS -->
+
+    <div class="lab-grid">
+
+        <!-- 01. NEON LOGIN -->
+
+        <article class="card lab-card" data-category="Forms">
+
+            <div class="lab-art" aria-hidden="true">⌘</div>
+
+            <small>Forms · UI Demo</small>
+            <h3>Neon Login</h3>
+            <p>Animated neon border and input labels</p>
+
+            <button type="button"
+                    data-demo="mini-projects/login%20page/login.html"
+                    data-title="Neon Login">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 02. PANDA LOGIN -->
+
+        <article class="card lab-card" data-category="Forms">
+
+            <div class="lab-art" aria-hidden="true">🐼</div>
+
+            <small>Forms · UI Demo</small>
+            <h3>Panda Login</h3>
+            <p>Interactive character and password field</p>
+
+            <button type="button"
+                    data-demo="mini-projects/panda%20login%20page/panda%20login.html"
+                    data-title="Panda Login">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 03. SIGN IN / SIGN UP -->
+
+        <article class="card lab-card" data-category="Forms">
+
+            <div class="lab-art" aria-hidden="true">⇄</div>
+
+            <small>Forms · UI Demo</small>
+            <h3>Sign In / Sign Up</h3>
+            <p>Tabbed authentication interface</p>
+
+            <button type="button"
+                    data-demo="mini-projects/sin%20in%20page/sin%20page.html"
+                    data-title="Sign In / Sign Up">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 04. SLIDING AUTHENTICATION -->
+
+        <article class="card lab-card" data-category="Forms">
+
+            <div class="lab-art" aria-hidden="true">↔</div>
+
+            <small>Forms · UI Demo</small>
+            <h3>Sliding Authentication</h3>
+            <p>Animated login and registration panels</p>
+
+            <button type="button"
+                    data-demo="mini-projects/sinin%20login%20page/sinlog.html"
+                    data-title="Sliding Authentication">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 05. LEGEND FORM -->
+
+        <article class="card lab-card" data-category="Forms">
+
+            <div class="lab-art" aria-hidden="true">✓</div>
+
+            <small>Forms · UI Demo</small>
+            <h3>Legend Form</h3>
+            <p>Playful moving submit button</p>
+
+            <button type="button"
+                    data-demo="mini-projects/legent%20form.html"
+                    data-title="Legend Form">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 06. GLASS BUTTONS -->
+
+        <article class="card lab-card" data-category="Effects">
+
+            <div class="lab-art" aria-hidden="true">✦</div>
+
+            <small>Effects · UI Demo</small>
+            <h3>Glass Buttons</h3>
+            <p>Glassmorphism hover effects</p>
+
+            <button type="button"
+                    data-demo="mini-projects/button%20effects/effects.html"
+                    data-title="Glass Buttons">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 07. HOVER CARDS -->
+
+        <article class="card lab-card" data-category="Effects">
+
+            <div class="lab-art" aria-hidden="true">▤</div>
+
+            <small>Effects · UI Demo</small>
+            <h3>Hover Cards</h3>
+            <p>Interactive card transitions</p>
+
+            <button type="button"
+                    data-demo="mini-projects/card%20hover%20effect/card%20hover%20effect.html"
+                    data-title="Hover Cards">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 08. UV FILTER -->
+
+        <article class="card lab-card" data-category="Effects">
+
+            <div class="lab-art" aria-hidden="true">☀</div>
+
+            <small>Effects · UI Demo</small>
+            <h3>UV Filter</h3>
+            <p>Solar image and range slider</p>
+
+            <button type="button"
+                    data-demo="mini-projects/uv%20filter%20effect/uv%20filter%20effect.html"
+                    data-title="UV Filter">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 09. PARALLAX SLIDER -->
+
+        <article class="card lab-card" data-category="Effects">
+
+            <div class="lab-art" aria-hidden="true">↔</div>
+
+            <small>Effects · UI Demo</small>
+            <h3>Parallax Slider</h3>
+            <p>Drag and navigate between scenes</p>
+
+            <button type="button"
+                    data-demo="mini-projects/scroll%20page/scrol.html"
+                    data-title="Parallax Slider">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 10. WATCH SHOWCASE -->
+
+        <article class="card lab-card" data-category="Showcases">
+
+            <div class="lab-art" aria-hidden="true">◷</div>
+
+            <small>Showcases · UI Demo</small>
+            <h3>Watch Showcase</h3>
+            <p>Perspective scrolling layout</p>
+
+            <button type="button"
+                    data-demo="mini-projects/watch%20page/watch.html"
+                    data-title="Watch Showcase">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 11. CART PRELOADER -->
+
+        <article class="card lab-card" data-category="Showcases">
+
+            <div class="lab-art" aria-hidden="true">🛒</div>
+
+            <small>Showcases · UI Demo</small>
+            <h3>Cart Preloader</h3>
+            <p>Animated shopping cart loader</p>
+
+            <button type="button"
+                    data-demo="mini-projects/shopping%20cart%20page/shopping%20cart%20page.html"
+                    data-title="Cart Preloader">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 12. CAVEMAN 404 -->
+
+        <article class="card lab-card" data-category="Error pages">
+
+            <div class="lab-art" aria-hidden="true">404</div>
+
+            <small>Error pages · UI Demo</small>
+            <h3>Caveman 404</h3>
+            <p>Animated error screen</p>
+
+            <button type="button"
+                    data-demo="mini-projects/404%20error/404.html"
+                    data-title="Caveman 404">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 13. OOPS SCREEN -->
+
+        <article class="card lab-card" data-category="Error pages">
+
+            <div class="lab-art" aria-hidden="true">!</div>
+
+            <small>Error pages · UI Demo</small>
+            <h3>Oops Screen</h3>
+            <p>Animated error state</p>
+
+            <button type="button"
+                    data-demo="mini-projects/oops/oops%20not%20respence.html"
+                    data-title="Oops Screen">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+        <!-- 14. LOST PAGE -->
+
+        <article class="card lab-card" data-category="Error pages">
+
+            <div class="lab-art" aria-hidden="true">↗</div>
+
+            <small>Error pages · UI Demo</small>
+            <h3>Lost Page</h3>
+            <p>Illustrated 404 interface</p>
+
+            <button type="button"
+                    data-demo="mini-projects/page%20not%20avaible/not%20found.html"
+                    data-title="Lost Page">
+                Live Demo ↗
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- LIVE PROJECT DEMO POPUP -->
+
+<dialog id="labDialog" aria-labelledby="labTitle">
+
+    <div class="lab-toolbar">
+
+        <strong id="labTitle"></strong>
+
+        <div>
+
+            <button id="labRestart">
+                ↻ Restart
+            </button>
+
+            <button id="labFull">
+                ⛶ Full screen
+            </button>
+
+            <button id="labClose" aria-label="Close demo">
+                ✕
+            </button>
+
+        </div>
+
+    </div>
+
+    <iframe id="labFrame"
+            title="Interactive project demo"
+            sandbox="allow-scripts allow-forms allow-modals"
+            referrerpolicy="no-referrer">
+    </iframe>
+
+</dialog>
+
+<!-- RESUME -->
+
+<section id="resume">
+    <p class="eyebrow">05 / CAREER</p>
+    <h2>My resume</h2>
+
+    <div class="card">
+        <p>
+            Explore my education, technical skills
+            and project experience.
+        </p>
+
+        <div class="actions">
+            <a class="btn" href="resume.pdf"
+               target="_blank" rel="noopener">
+                View resume
+            </a>
+
+            <a class="btn secondary" href="resume.pdf"
+               download="Sivakumar_Resume.pdf">
+                Download PDF ↓
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <p class="eyebrow">06 / GET IN TOUCH</p>
+    <h2>Let's work together.</h2>
+    <div class="contact-game">
+        <div class="game-arena" id="contacts">
+            <div class="game-ring"></div>
+            <svg class="game-wire" aria-hidden="true"><line id="connectWire" /></svg>
+            <div class="game-core" id="gameCore">
+    SP<small>CONNECT</small>
+</div>
+<!-- CONTACT GAME PROFILE IMAGE -->
+
+<div class="game-core" id="gameCore">
+    <img src="siva2.jpeg" alt="Sivakumar">
+    <small>CONNECT</small>
+</div>
+        </div>
+        <p id="gameProgress" aria-live="polite">0 / 6 Connected</p>
+        <p class="game-hint">Drag to connect or tap to open.</p>
+        <div id="contactReward" hidden>
+            <h3 id="rewardTitle"></h3>
+            <p id="rewardValue"></p>
+            <a id="rewardLink" class="btn" target="_blank" rel="noopener noreferrer">Connect Now ↗</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ANIMATED GALAXY FOOTER -->
+
+<footer>
+    <span class="footer-text">
+        © <span id="year"></span>
+        Sivakumar Palanivel · Software Developer
+    </span>
+</footer>
+
+<!-- SEARCH -->
+
+<dialog id="searchDialog">
+    <div class="searchhead">
+        <input id="searchInput"
+               aria-label="Search portfolio"
+               placeholder="Search projects, skills, resume...">
+
+        <button id="closeSearch" aria-label="Close">✕</button>
+    </div>
+
+    <div id="results"></div>
+</dialog>
+
+<!-- EXISTING JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+<!-- PERSONAL BRAND ANIMATION JAVASCRIPT -->
+
+
+
+</body>
+</html>
